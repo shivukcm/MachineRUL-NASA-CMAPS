@@ -1,0 +1,27 @@
+# Turbofan Standard Operating Procedures & Maintenance Manual (TSOP-CMAPSS-01)
+# Technical Guidance for Commercial Turbofan High-Pressure Subsystem Degradation
+
+[SECTION: TSOP-101] High-Pressure Compressor (HPC) Degradation and Inspection
+1. Degradation Mechanics: The primary fault mode observed during prolonged cycle operation is High-Pressure Compressor (HPC) blade tip clearance expansion and aerodynamic erosion. This manifest physically as increased HPC outlet total temperature (sensor T30, s3) and reduced static pressure at HPC outlet (sensor Ps30, s11).
+2. Inspection Protocol: When sensor telemetry shows an upward trend in T30 exceeding 3.5% above baseline or physical wear indicates cycle fatigue, perform a video borescope inspection (VBI) through stage 5 and stage 8 access ports within 15 flight cycles.
+3. Maintenance Action: If blade tip clearance exceeds 0.045 inches or severe chord loss is visible on stator vanes, schedule immediate top-case disassembly and compressor module replacement.
+
+[SECTION: TSOP-102] Combustor and High-Pressure Turbine (HPT) Thermal Distress
+1. Thermal Manifestations: Elevated burner temperature and thermal degradation propagate into high low-pressure turbine outlet temperatures (sensor T50, s4). As cooling passages undergo particulate fouling, turbine inlet temperatures rise, degrading turbine blade thermal barrier coatings (TBC).
+2. Borescope & NDT Guidelines: Inspect trailing edges of first-stage high-pressure turbine nozzles for trailing edge micro-cracking, oxidation, and burning. Utilize fluorescent penetrant inspection (FPI) for unmounted turbine disks during scheduled depot-level overhaul.
+3. Corrective Action: If localized thermal distress or coating spallation exceeds 0.12 square inches on more than two adjacent blades, remove engine from service within 10 cycles for hot-section refurbishing.
+
+[SECTION: TSOP-103] Shaft Speed Dynamics and Core Subsystem Flow Ratio
+1. Physical Behavior: Core rotor speed (Nc, s9) and physical fan speed (Nf, s8) maintain a tightly regulated operational ratio under fixed power settings. HPC degradation causes the engine controller to increase core speed to compensate for loss of pressure ratio, increasing thermal stress.
+2. Fuel Flow Regulation: Fuel flow ratio (W31/W32) and bypass ratio (BPR, s12) demonstrate divergence as compressor efficiency declines. Bypass ratio increases as core mass flow resistance grows.
+3. Rectification Protocol: Calibrate full authority digital engine control (FADEC) fuel metering unit. If fuel flow trim fails to stabilize core temperature within nominal operating envelopes, declare compressor stage overhaul required.
+
+[SECTION: TSOP-104] Decision Thresholds for Remaining Useful Life (RUL)
+1. Critical Alert (RUL <= 30 Cycles): Immediate grounding directive. High risk of catastrophic compressor stall or turbine blade liberation under peak thrust conditions. Action: Engine must not be dispatched for revenue flights. Schedule line removal and transfer to depot-level overhaul facility.
+2. Advisory / Inspection Window (30 < RUL <= 60 Cycles): Elevated operational monitoring. Action: Restrict aircraft to domestic routes where maintenance hubs are available. Perform daily borescope inspection and oil filter magnetic chip detector analysis every 5 flight cycles.
+3. Nominal Monitoring (RUL > 60 Cycles): Standard turnaround and line maintenance. Action: Perform standard visual inspection of inlet cowl, fan blades, and exhaust nozzle during A-checks. Continue standard automated telemetry logging.
+
+[SECTION: TSOP-105] Lubrication, Oil Filter Debris, and Bearing Mechanical Wear
+1. Mechanical Wear Indicators: High-cycle fatigue in bearing compartments causes particulate shedding into the scavenge oil subsystem.
+2. Diagnostic Limits: Inspect magnetic chip detector (MCD) for ferrous particulate accumulation. If chip detector gap is bridged by metallic flakes exceeding 0.5 mm in cross-section, perform spectrographic oil analysis (SOAP).
+3. Action: Elevated iron or nickel concentrations require immediate bearing cavity flush and labyrinth seal inspection before returning to service.

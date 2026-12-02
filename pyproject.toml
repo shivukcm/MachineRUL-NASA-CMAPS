@@ -1,0 +1,21 @@
+[project]
+name = "machinerul-ai"
+version = "0.1.0"
+description = "MachineRUL-AI: Uncertainty-Aware and Evidence-Grounded Framework for RUL"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "scipy",
+    "pymupdf",
+    "streamlit",
+    "plotly"
+]
+
+[tool.pyright]
+include = ["."]
+extraPaths = [".", "src"]
+reportMissingImports = false
+
+[tool.pyrefly]
+search_paths = [".", "src"]

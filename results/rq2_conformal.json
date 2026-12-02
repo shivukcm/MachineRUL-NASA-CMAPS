@@ -1,0 +1,151 @@
+{
+  "q": 1.700311226218835,
+  "margin": 8,
+  "H": 30,
+  "cap": 130,
+  "n_cal": 400,
+  "coverage": {
+    "value": 0.91,
+    "ci95": [
+      0.85,
+      0.96
+    ]
+  },
+  "mean_width": 83.97275876694417,
+  "policies": {
+    "point": {
+      "rates": {
+        "missed": 0.28,
+        "unnecessary": 0.013333333333333334,
+        "inspect": 0.0
+      },
+      "ci95": {
+        "missed": [
+          0.12,
+          0.47058823529411764
+        ],
+        "unnecessary": [
+          0.0,
+          0.04477611940298507
+        ],
+        "inspect": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "point+margin": {
+      "rates": {
+        "missed": 0.16,
+        "unnecessary": 0.02666666666666667,
+        "inspect": 0.0
+      },
+      "ci95": {
+        "missed": [
+          0.03842592592592593,
+          0.3181818181818182
+        ],
+        "unnecessary": [
+          0.0,
+          0.0684931506849315
+        ],
+        "inspect": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "interval 2-way (lower<=H -> maintain)": {
+      "rates": {
+        "missed": 0.0,
+        "unnecessary": 0.41333333333333333,
+        "inspect": 0.0
+      },
+      "ci95": {
+        "missed": [
+          0.0,
+          0.0
+        ],
+        "unnecessary": [
+          0.3098332642916321,
+          0.5256578947368421
+        ],
+        "inspect": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "interval 3-way (CAEMR gate)": {
+      "rates": {
+        "missed": 0.0,
+        "unnecessary": 0.0,
+        "inspect": 0.45
+      },
+      "ci95": {
+        "missed": [
+          0.0,
+          0.0
+        ],
+        "unnecessary": [
+          0.0,
+          0.0
+        ],
+        "inspect": [
+          0.36,
+          0.55
+        ]
+      }
+    }
+  },
+  "tradeoff": {
+    "0 missed": {
+      "margin": [
+        0,
+        0.14,
+        34
+      ],
+      "interval_3way": [
+        0,
+        0.42,
+        0.9500000000000001
+      ]
+    },
+    "1 missed": {
+      "margin": [
+        1,
+        0.14,
+        33
+      ],
+      "interval_3way": [
+        1,
+        0.36,
+        0.9
+      ]
+    },
+    "2 missed": {
+      "margin": [
+        2,
+        0.11,
+        26
+      ],
+      "interval_3way": [
+        2,
+        0.32,
+        0.8500000000000001
+      ]
+    },
+    "3 missed": {
+      "margin": [
+        3,
+        0.03,
+        13
+      ],
+      "interval_3way": [
+        3,
+        0.17,
+        0.65
+      ]
+    }
+  }
+}

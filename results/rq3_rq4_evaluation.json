@@ -1,0 +1,399 @@
+{
+  "summary": {
+    "plain_llm": {
+      "total_citations": 0,
+      "valid_citations": 0,
+      "hallucinated_citations": 0,
+      "citation_precision_pct": 0.0,
+      "grounded_reports_pct": 0.0,
+      "evidence_abstentions": 0,
+      "numerical_faithfulness_pct": 100.0
+    },
+    "standard_rag": {
+      "total_citations": 58,
+      "valid_citations": 58,
+      "hallucinated_citations": 0,
+      "citation_precision_pct": 100.0,
+      "grounded_reports_pct": 100.0,
+      "evidence_abstentions": 0,
+      "numerical_faithfulness_pct": 100.0
+    },
+    "caemr": {
+      "total_citations": 16,
+      "valid_citations": 16,
+      "hallucinated_citations": 0,
+      "citation_precision_pct": 100.0,
+      "grounded_reports_pct": 100.0,
+      "evidence_abstentions": 0,
+      "numerical_faithfulness_pct": 90.0
+    }
+  },
+  "per_engine": {
+    "plain_llm": [
+      {
+        "unit": 20,
+        "decision": "INSPECT",
+        "pred_rul": 14.0,
+        "true_rul": 16.0,
+        "report_length_words": 244,
+        "citations_count": 0,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Engine Summary:**\n\nUnit 20 (Cycle 184) is a high-performance engine with a predicted Remaining Useful Life (RUL) of 14.0 cycles. The engine has been operating within normal parameters, but recent inspections have revealed some minor anomalies that ..."
+      },
+      {
+        "unit": 24,
+        "decision": "INSPECT",
+        "pred_rul": 27.2,
+        "true_rul": 20.0,
+        "report_length_words": 213,
+        "citations_count": 0,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Engine Summary:**\n\nEngine Unit 24 (Cycle 186) has been predicted to have a Remaining Useful Life (RUL) of 27.2 cycles. This indicates that the engine is approaching the end of its expected lifespan. The predicted RUL is based on historical data and..."
+      },
+      {
+        "unit": 31,
+        "decision": "INSPECT",
+        "pred_rul": 11.7,
+        "true_rul": 8.0,
+        "report_length_words": 223,
+        "citations_count": 0,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Engine Summary:**\n\nEngine Unit 31 (Cycle 196) has been predicted to have a Remaining Useful Life (RUL) of 11.7 cycles. This indicates that the engine is approaching the end of its expected lifespan. The predicted RUL is based on historical data and..."
+      },
+      {
+        "unit": 34,
+        "decision": "MAINTAIN",
+        "pred_rul": 8.6,
+        "true_rul": 7.0,
+        "report_length_words": 166,
+        "citations_count": 0,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Engine Summary:**\n\nUnit 34 (Cycle 203) is currently operating within normal parameters. The Predicted Remaining Useful Life (RUL) indicates that the engine has approximately 8.6 cycles of life remaining. The engine's health is currently classified ..."
+      },
+      {
+        "unit": 17,
+        "decision": "INSPECT",
+        "pred_rul": 44.5,
+        "true_rul": 50.0,
+        "report_length_words": 221,
+        "citations_count": 0,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Engine Summary:**\n\nEngine Unit 17 (Cycle 165) has been predicted to have a Remaining Useful Life (RUL) of 44.5 cycles. Based on this prediction, it is recommended to inspect the engine to assess its current health and identify any potential issues ..."
+      },
+      {
+        "unit": 18,
+        "decision": "INSPECT",
+        "pred_rul": 22.5,
+        "true_rul": 28.0,
+        "report_length_words": 226,
+        "citations_count": 0,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Engine Summary:**\n\nEngine Unit 18 (Cycle 133) has been predicted to have a Remaining Useful Life (RUL) of 22.5 cycles. This indicates that the engine is approaching the end of its expected lifespan. The predicted RUL is based on historical data and..."
+      },
+      {
+        "unit": 32,
+        "decision": "INSPECT",
+        "pred_rul": 40.9,
+        "true_rul": 48.0,
+        "report_length_words": 197,
+        "citations_count": 0,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Engine Summary:**\n\nEngine Unit 32 (Cycle 145) has been inspected, and the results indicate a moderate level of wear. The Predicted Remaining Useful Life (RUL) is 40.9 cycles, which is below the recommended threshold of 50 cycles. The engine's condi..."
+      },
+      {
+        "unit": 1,
+        "decision": "CONTINUE",
+        "pred_rul": 117.9,
+        "true_rul": 112.0,
+        "report_length_words": 196,
+        "citations_count": 0,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Engine Health Summary**\n\nEngine Unit 1 (Cycle 31) is currently operating within normal parameters. The Predicted Remaining Useful Life (RUL) of 117.9 cycles indicates that the engine has a sufficient amount of life remaining before reaching its pla..."
+      },
+      {
+        "unit": 2,
+        "decision": "CONTINUE",
+        "pred_rul": 99.6,
+        "true_rul": 98.0,
+        "report_length_words": 186,
+        "citations_count": 0,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Engine Summary:**\n\nEngine Unit 2 (Cycle 49) is currently operating within normal parameters, with a Predicted Remaining Useful Life (RUL) of 99.6 cycles. The engine has been performing well, with no significant issues or anomalies detected during i..."
+      },
+      {
+        "unit": 3,
+        "decision": "CONTINUE",
+        "pred_rul": 72.3,
+        "true_rul": 69.0,
+        "report_length_words": 157,
+        "citations_count": 0,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Engine Health Summary**\n\nEngine Unit 3 (Cycle 126) is currently operating within normal parameters. The Predicted Remaining Useful Life (RUL) indicates that the engine has approximately 72.3 cycles of life remaining. The engine's performance and he..."
+      }
+    ],
+    "standard_rag": [
+      {
+        "unit": 20,
+        "decision": "INSPECT",
+        "pred_rul": 14.0,
+        "true_rul": 16.0,
+        "report_length_words": 208,
+        "citations_count": 5,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Maintenance Report**\n\n**Engine ID:** Unit 20 (Cycle 184)\n**Predicted Remaining Useful Life (RUL):** 14.0 cycles\n**Decision:** INSPECT\n\n**Observations:**\n\n* Elevated HPC outlet temperature (T30) exceeding 3.5% above baseline, indicating potential HP..."
+      },
+      {
+        "unit": 24,
+        "decision": "INSPECT",
+        "pred_rul": 27.2,
+        "true_rul": 20.0,
+        "report_length_words": 201,
+        "citations_count": 6,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Maintenance Report**\n\n**Engine ID:** Unit 24 (Cycle 186)\n**Predicted Remaining Useful Life (RUL):** 27.2 cycles\n\n**Decision:** INSPECT\n\n**Observations:**\n\n* Elevated HPC outlet temperature (T30) exceeding 3.5% above baseline, indicating potential H..."
+      },
+      {
+        "unit": 31,
+        "decision": "INSPECT",
+        "pred_rul": 11.7,
+        "true_rul": 8.0,
+        "report_length_words": 218,
+        "citations_count": 8,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Maintenance Report**\n\n**Engine ID:** Unit 31 (Cycle 196)\n**Predicted Remaining Useful Life (RUL):** 11.7 cycles\n\n**Decision:** INSPECT\n\n**Observations:**\n\n* Elevated HPC outlet temperature (T30) exceeding 3.5% above baseline, indicating potential H..."
+      },
+      {
+        "unit": 34,
+        "decision": "MAINTAIN",
+        "pred_rul": 8.6,
+        "true_rul": 7.0,
+        "report_length_words": 249,
+        "citations_count": 6,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Maintenance Report**\n\n**Engine ID:** Unit 34 (Cycle 203)\n**Predicted Remaining Useful Life (RUL):** 8.6 cycles\n**Decision:** MAINTAIN\n\n**Summary:**\nThe engine has been maintained due to predicted RUL and observed sensor anomalies. Elevated HPC outl..."
+      },
+      {
+        "unit": 17,
+        "decision": "INSPECT",
+        "pred_rul": 44.5,
+        "true_rul": 50.0,
+        "report_length_words": 211,
+        "citations_count": 6,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Maintenance Report**\n\n**Engine ID:** Unit 17 (Cycle 165)\n**Predicted Remaining Useful Life (RUL):** 44.5 cycles\n\n**Decision:** INSPECT\n\n**Observations:**\n\n* Elevated HPC outlet temperature (T30) exceeding 3.5% above baseline, indicating potential H..."
+      },
+      {
+        "unit": 18,
+        "decision": "INSPECT",
+        "pred_rul": 22.5,
+        "true_rul": 28.0,
+        "report_length_words": 199,
+        "citations_count": 7,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Maintenance Report**\n\n**Engine ID:** Unit 18 (Cycle 133)\n**Predicted Remaining Useful Life (RUL):** 22.5 cycles\n\n**Decision:** INSPECT\n\n**Observations:**\n\n* Elevated HPC outlet temperature (T30) exceeding 3.5% above baseline, indicating potential H..."
+      },
+      {
+        "unit": 32,
+        "decision": "INSPECT",
+        "pred_rul": 40.9,
+        "true_rul": 48.0,
+        "report_length_words": 228,
+        "citations_count": 6,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Maintenance Report**\n\n**Engine ID:** Unit 32 (Cycle 145)\n**Predicted Remaining Useful Life (RUL):** 40.9 cycles\n\n**Decision:** INSPECT\n\n**Observations:**\n\n* Elevated HPC outlet temperature (T30) exceeding 3.5% above baseline, indicating potential H..."
+      },
+      {
+        "unit": 1,
+        "decision": "CONTINUE",
+        "pred_rul": 117.9,
+        "true_rul": 112.0,
+        "report_length_words": 198,
+        "citations_count": 5,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Maintenance Report**\n\n**Engine ID:** Unit 1 (Cycle 31)\n**Predicted Remaining Useful Life (RUL):** 117.9 cycles\n**Decision:** CONTINUE\n\n**Observations:**\n\n* Elevated HPC outlet temperature (T30) exceeding 3.5% above baseline, indicating potential HP..."
+      },
+      {
+        "unit": 2,
+        "decision": "CONTINUE",
+        "pred_rul": 99.6,
+        "true_rul": 98.0,
+        "report_length_words": 219,
+        "citations_count": 3,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Maintenance Report: Unit 2 (Cycle 49)**\n\n**Decision:** CONTINUE\n\n**Reasoning:**\n\nThe Predicted Remaining Useful Life (RUL) for Unit 2 is 99.6 cycles, indicating that the engine is still within its expected lifespan. However, elevated HPC outlet tem..."
+      },
+      {
+        "unit": 3,
+        "decision": "CONTINUE",
+        "pred_rul": 72.3,
+        "true_rul": 69.0,
+        "report_length_words": 229,
+        "citations_count": 6,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Maintenance Report**\n\n**Engine ID:** Unit 3 (Cycle 126)\n**Predicted Remaining Useful Life (RUL):** 72.3 cycles\n**Decision:** CONTINUE\n\n**Observations:**\n\n* Elevated HPC outlet temperature (T30) exceeding 3.5% above baseline, indicating potential HP..."
+      }
+    ],
+    "caemr": [
+      {
+        "unit": 20,
+        "decision": "INSPECT",
+        "pred_rul": 14.0,
+        "true_rul": 16.0,
+        "report_length_words": 216,
+        "citations_count": 2,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Diagnostic Report: Engine Unit 20 at Cycle 184**\n\n**Operational Data:**\n\n* Engine: Unit 20 at Cycle 184\n* Point Predicted RUL: 14.0 cycles\n* 90% Conformal Prediction Interval: [0.0, 34.0] cycles\n\n**Policy Decision: INSPECT**\n\nGiven the elevated HPC..."
+      },
+      {
+        "unit": 24,
+        "decision": "INSPECT",
+        "pred_rul": 27.2,
+        "true_rul": 20.0,
+        "report_length_words": 209,
+        "citations_count": 1,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Diagnostic Report: Engine Unit 24 at Cycle 186**\n\n**Operational Data:**\n\n* Engine: Unit 24 at Cycle 186\n* Point Predicted RUL: 27.2 cycles\n* 90% Conformal Prediction Interval: [7.2, 47.2] cycles\n\n**Policy Decision: INSPECT**\n\nGiven the elevated HPC..."
+      },
+      {
+        "unit": 31,
+        "decision": "INSPECT",
+        "pred_rul": 11.7,
+        "true_rul": 8.0,
+        "report_length_words": 179,
+        "citations_count": 2,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Diagnostic Report: Engine Unit 31 at Cycle 196**\n\n**Operational Data:**\n\n* Engine: Unit 31 at Cycle 196\n* Point Predicted RUL: 11.7 cycles\n* 90% Conformal Prediction Interval: [0.0, 31.7] cycles\n\n**Policy Decision: INSPECT**\n\nGiven the elevated HPC..."
+      },
+      {
+        "unit": 34,
+        "decision": "MAINTAIN",
+        "pred_rul": 8.6,
+        "true_rul": 7.0,
+        "report_length_words": 190,
+        "citations_count": 2,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Diagnostic Report: Engine Unit 34 at Cycle 203**\n\n**Operational Data:**\n\n* Engine: Unit 34 at Cycle 203\n* Point Predicted RUL: 8.6 cycles\n* 90% Conformal Prediction Interval: [0.0, 28.6] cycles\n\n**Policy Decision: MAINTAIN**\n\nThe decision to MAINTA..."
+      },
+      {
+        "unit": 17,
+        "decision": "INSPECT",
+        "pred_rul": 44.5,
+        "true_rul": 50.0,
+        "report_length_words": 204,
+        "citations_count": 2,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Diagnostic Report: Engine Unit 17 at Cycle 165**\n\n**Operational Data:**\n\n* Engine: Unit 17 at Cycle 165\n* Point Predicted RUL: 44.5 cycles\n* 90% Conformal Prediction Interval: [24.5, 64.5] cycles\n\n**Policy Decision: INSPECT**\n\nGiven the elevated HP..."
+      },
+      {
+        "unit": 18,
+        "decision": "INSPECT",
+        "pred_rul": 22.5,
+        "true_rul": 28.0,
+        "report_length_words": 217,
+        "citations_count": 1,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Diagnostic Report: Engine Unit 18 at Cycle 133**\n\n**Operational Data:**\n\n* Engine: Unit 18 at Cycle 133\n* Point Predicted RUL: 22.5 cycles\n* 90% Conformal Prediction Interval: [2.5, 42.5] cycles\n\n**Policy Decision: INSPECT**\n\nGiven the elevated HPC..."
+      },
+      {
+        "unit": 32,
+        "decision": "INSPECT",
+        "pred_rul": 40.9,
+        "true_rul": 48.0,
+        "report_length_words": 200,
+        "citations_count": 1,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Diagnostic Report: Engine Unit 32 at Cycle 145**\n\n**Operational Data:**\n\n* Engine: Unit 32 at Cycle 145\n* Point Predicted RUL: 40.9 cycles\n* 90% Conformal Prediction Interval: [20.9, 60.9] cycles\n\n**Policy Decision: INSPECT**\n\nGiven the elevated HP..."
+      },
+      {
+        "unit": 1,
+        "decision": "CONTINUE",
+        "pred_rul": 117.9,
+        "true_rul": 112.0,
+        "report_length_words": 205,
+        "citations_count": 1,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": false,
+        "report_sample": "Subject: Maintenance Diagnostic Report - Engine Unit 1 at Cycle 31\n\nIntroduction:\nThis report summarizes the diagnostic findings for Engine Unit 1 at Cycle 31, following CAEMR safety protocols. The operational data indicates elevated High-Pressure Co..."
+      },
+      {
+        "unit": 2,
+        "decision": "CONTINUE",
+        "pred_rul": 99.6,
+        "true_rul": 98.0,
+        "report_length_words": 192,
+        "citations_count": 2,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Diagnostic Report: Engine Unit 2 at Cycle 49**\n\n**Operational Data:**\n\n* Engine: Unit 2 at Cycle 49\n* Point Predicted RUL: 99.6 cycles\n* 90% Conformal Prediction Interval: [79.6, 119.6] cycles\n\n**Policy Decision: CONTINUE**\n\nJustification: The 90% ..."
+      },
+      {
+        "unit": 3,
+        "decision": "CONTINUE",
+        "pred_rul": 72.3,
+        "true_rul": 69.0,
+        "report_length_words": 185,
+        "citations_count": 2,
+        "invalid_citations_count": 0,
+        "evidence_gated": false,
+        "numerical_faithfulness": true,
+        "report_sample": "**Diagnostic Report: Engine Unit 3 at Cycle 126**\n\n**Operational Data:**\n\n* Engine: Unit 3 at Cycle 126\n* Point Predicted RUL: 72.3 cycles\n* 90% Conformal Prediction Interval: [52.3, 92.3] cycles\n\n**Policy Decision: CONTINUE**\n\nBased on the provided ..."
+      }
+    ]
+  }
+}
