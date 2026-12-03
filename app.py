@@ -681,8 +681,8 @@ elif page == "📊 Research Experiments (RQ1–RQ4)":
 elif page == "📚 Technical Manual Search (RAG)":
     st.header("📚 Aviation Technical Manual & NASA Corpus Explorer")
     st.markdown(
-        "Search across the indexed **61 technical chunks** (NASA C-MAPSS Damage Propagation Modeling & "
-        "Turbofan Standard Operating Procedures TSOP-101 to TSOP-105) using `nomic-embed-text` cosine similarity."
+        "Search the FAA AC 43.13-1B manual, NASA research papers, C-MAPSS documentation, and "
+        "turbofan procedures using **hybrid dense + BM25 retrieval**, reciprocal rank fusion, and MMR re-ranking."
     )
 
     query_str = st.text_input(

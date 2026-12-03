@@ -64,9 +64,16 @@ def generate_report(unit_id, cycle, pred_rul, low, high, decision, telemetry_sum
 
     if mode in ["standard_rag", "caemr"]:
         query = f"Turbofan engine sensor telemetry {telemetry_summary} maintenance action RUL"
-        retrieved = retriever.retrieve(query, top_k=2)
+        if mode == "standard_rag":
+            # Same-corpus ablation baseline: dense-only cosine retrieval.
+            retrieved = retriever.retrieve(
+                query, top_k=2, strategy="dense", diversify=False
+            )
+        else:
+            # Advanced RAG: expanded hybrid BM25 + dense retrieval, RRF and MMR.
+            retrieved = retriever.retrieve(query, top_k=4, strategy="hybrid")
         if retrieved:
-            top_score = retrieved[0]["score"]
+            top_score = max(r["score"] for r in retrieved)
 
     # Gate 2: Evidence Gate
     if mode == "caemr" and top_score < EVIDENCE_THRESHOLD:
@@ -105,6 +112,8 @@ Write a concise maintenance report. You MUST cite the provided documents using t
                 "interval": [round(float(low), 1), round(float(high), 1)],
                 "decision": decision,
                 "evidence_gated": True,
+                "retrieved_ids": retrieved_ids,
+                "top_evidence_score": round(float(top_score), 3),
                 "report": f"[CAEMR ABSTAIN NOTICE]\nUnit {unit_id} at cycle {cycle}: Predicted RUL is {pred_rul:.1f} cycles (90% Conformal Interval: [{low:.1f}, {high:.1f}]). Decision: {decision}.\nTelemetry anomalies: {telemetry_summary}.\nSpecific technical recommendations abstained: retrieved documentation match score ({top_score:.3f}) was below confidence threshold ({EVIDENCE_THRESHOLD}). Follow standard fleet operating manual.",
                 "validation": {"valid": True, "citations_found": [], "invalid_citations": []}
             }

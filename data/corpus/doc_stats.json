@@ -1,0 +1,37 @@
+{
+  "20060004792.pdf": {
+    "type": "research_paper",
+    "pages": 36,
+    "chunks": 51
+  },
+  "Darrah_PHM_2022.pdf": {
+    "type": "research_paper",
+    "pages": 9,
+    "chunks": 35
+  },
+  "AC_43.13-1B_w-chg1.pdf": {
+    "type": "faa_manual",
+    "pages": 646,
+    "chunks": 992
+  },
+  "20040040086.pdf": {
+    "type": "research_paper",
+    "pages": 22,
+    "chunks": 43
+  },
+  "20150022995.pdf": {
+    "type": "case_study",
+    "pages": 26,
+    "chunks": 22
+  },
+  "Damage Propagation Modeling.pdf": {
+    "type": "research_paper",
+    "pages": 9,
+    "chunks": 35
+  },
+  "turbofan_maintenance_manual.txt": {
+    "type": "text_manual",
+    "pages": 1,
+    "chunks": 5
+  }
+}

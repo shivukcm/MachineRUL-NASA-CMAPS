@@ -149,11 +149,12 @@ Given a maintenance horizon threshold $H = 30$ cycles:
   3. **INSPECT (Engineer Intervention):** The interval spans across 30 (e.g., $[18, 42]$). The model admits ambiguity and routes the engine to a technician for a physical video borescope inspection.
   - *Result:* **0% catastrophic missed failures**, eliminating safety violations.
 
-#### Phase 5: Technical Document Retrieval (`build_corpus.py` & `retriever.py`)
-- We compile genuine aerospace engineering documentation, including NASA technical reports and Turbofan Standard Operating Procedures (TSOP manuals detailing High-Pressure Compressor blade erosion, Turbine thermal distress, and bearing spallation).
-- Documents are partitioned into distinct text chunks.
-- Each chunk is converted into a 768-dimensional dense numerical vector using the `nomic-embed-text` embedding model running on local Ollama.
-- Cosine similarity vector search identifies the exact paragraphs matching observed sensor anomalies.
+#### Phase 5: Advanced Technical Document Retrieval (`build_corpus.py` & `retriever.py`)
+- The corpus combines FAA AC 43.13-1B, NASA technical reports, C-MAPSS documentation, and Turbofan Standard Operating Procedures.
+- Document-aware processing uses larger overlapping chunks for FAA procedures, academic-section extraction for research papers, and compact page-aware chunks for case studies.
+- Each chunk is converted into a normalized 768-dimensional vector using local `nomic-embed-text` embeddings with separate document/query prefixes.
+- Hybrid retrieval combines dense cosine similarity with Okapi BM25 lexical matching. Reciprocal Rank Fusion merges both rankings, and Maximal Marginal Relevance removes redundant overlapping passages.
+- Domain abbreviations such as HPC, T30, Ps30, RUL, and NDI are expanded conservatively; optional filters restrict evidence by document type, topic, or source.
 
 #### Phase 6: Dual-Gated Diagnostic Reporting (`caemr.py` & `evaluate_rag.py`)
 **Conformal-Aware and Evidence-Grounded Maintenance Reporting (CAEMR):**
@@ -170,8 +171,8 @@ Given a maintenance horizon threshold $H = 30$ cycles:
 | `rul.py` | Data loader for NASA C-MAPSS dataset. Performs sensor variance filtering, 5-cycle rolling averages, and engine-grouped cross-validation splitting. |
 | `run_baselines.py` | Trains Linear Regression, Random Forest, and Gradient Boosting Regressors. Performs grid search over target caps (115–140 cycles) and saves benchmark metrics to `results/rq1_baselines.json`. |
 | `run_conformal.py` | Implements locally adaptive conformal prediction, calibrates the non-conformity quantile $q$, evaluates interval coverage, and calculates trade-offs for the 3-way decision policy. |
-| `build_corpus.py` | Reads PDF and text manuals from the `data/` folder, extracts text using PyMuPDF, chunks paragraphs, and writes structured documentation to `data/corpus/chunks.json`. |
-| `retriever.py` | Computes 768-dimensional embeddings for all document chunks with `nomic-embed-text`, normalizes vectors, saves `embeddings.npy`, and provides top-k cosine similarity search. |
+| `build_corpus.py` | Builds the full FAA/NASA corpus using document-type-aware section extraction, chunk sizes, and overlaps, then writes `data/corpus/chunks.json`. |
+| `retriever.py` | Builds embeddings and provides dense, BM25, or hybrid retrieval with query expansion, RRF, MMR, and metadata filters. |
 | `caemr.py` | The main inference engine. Integrates the machine learning prediction, conformal interval, vector retriever, evidence gating threshold, Ollama Llama 3.2 prompt, and citation validator. |
 | `predict.py` | User-facing Command Line Interface. Allows an engineer to input an engine ID or provide a new CSV file of sensor readings to get an immediate prediction, interval, and maintenance report. |
 | `evaluate_rag.py` | Runs comparative ablation testing across Plain Large Language Models (no retrieval), Standard Retrieval-Augmented Generation (retrieval without safety gates), and CAEMR. |
@@ -208,12 +209,12 @@ python run_conformal.py
 ```
 *Output: Computes 90% prediction intervals, confirms 91% empirical coverage, and displays the 3-way decision matrix.*
 
-#### Step 5: Build Document Database and Embedding Vectors
+#### Step 5: Build Advanced Document Database and Embedding Vectors
 ```bash
 python build_corpus.py
 python retriever.py
 ```
-*Output: Indexes 61 technical documentation chunks and saves the normalized vector matrix to `data/corpus/embeddings.npy`.*
+*Output: Indexes 1,183 technical documentation chunks and saves the normalized vector matrix to `data/corpus/embeddings.npy`.*
 
 #### Step 6: Generate a Diagnostic Report with CAEMR
 ```bash
