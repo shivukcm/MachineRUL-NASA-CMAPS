@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(BASE_DIR, "src"))
 import caemr  # noqa: E402
 import retriever  # noqa: E402
 import rul  # noqa: E402
+import ui_theme  # noqa: E402
 
 BUNDLE_PATH = os.path.join(BASE_DIR, "data", "model_bundle.pkl")
 RESULTS_DIR = os.path.join(BASE_DIR, "results")
@@ -41,6 +42,7 @@ SENSOR_NAMES = {
     "s21": "s21: LPT Coolant Bleed (W32) [lbm/s]",
 }
 
+
 st.set_page_config(
     page_title="MachineRUL-AI | Prognostics & Decision Support",
     page_icon="✈️",
@@ -48,45 +50,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-st.markdown(
-    """
-    <style>
-    .metric-card {
-        background-color: #1e293b;
-        color: #f8fafc;
-        padding: 18px;
-        border-radius: 10px;
-        border-left: 5px solid #3b82f6;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    }
-    .badge-maintain {
-        background-color: #ef4444;
-        color: white;
-        padding: 6px 14px;
-        border-radius: 6px;
-        font-weight: 700;
-        display: inline-block;
-    }
-    .badge-inspect {
-        background-color: #f59e0b;
-        color: white;
-        padding: 6px 14px;
-        border-radius: 6px;
-        font-weight: 700;
-        display: inline-block;
-    }
-    .badge-continue {
-        background-color: #10b981;
-        color: white;
-        padding: 6px 14px;
-        border-radius: 6px;
-        font-weight: 700;
-        display: inline-block;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+ui_theme.inject_theme()
 
 
 @st.cache_resource
@@ -192,12 +156,29 @@ def evaluate_engine_trajectory(engine_df):
 
 # Sidebar Navigation
 with st.sidebar:
-    st.title("✈️ MachineRUL-AI")
-    st.caption("Conformal-Aware & Evidence-Grounded Maintenance Decision Support")
-    st.divider()
+    st.markdown(
+        """
+        <div class="brand">
+            <div class="brand-mark">M</div>
+            <div>
+                <div class="brand-name">MachineRUL-AI</div>
+                <div class="brand-kicker">Flight Intelligence Platform</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div class="sidebar-status">'
+        '<div class="sidebar-status-row"><span><span class="live-dot"></span>Inference Core</span><strong>ONLINE</strong></div>'
+        '<div class="sidebar-status-row"><span>Evidence Engine</span><strong>CAEMR</strong></div>'
+        '<div class="sidebar-status-row"><span>Data Boundary</span><strong>LOCAL</strong></div>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
 
     page = st.radio(
-        "Navigation",
+        "Command Deck",
         [
             "🔍 Engine Diagnostics & CAEMR",
             "🛩️ Fleet Health Monitor (100 Engines)",
@@ -209,21 +190,30 @@ with st.sidebar:
 
     st.divider()
     bundle = load_model_bundle()
-    st.markdown("**System Parameters**")
-    st.write(f"• **RUL Cap:** `{bundle['CAP']} cycles`")
-    st.write(f"• **Maintenance Horizon (H):** `{bundle['H']} cycles`")
-    st.write(f"• **Conformal Quantile (q):** `{bundle['q']:.2f}`")
-    st.write(f"• **Active Sensors:** `{len(bundle['sensors'])}`")
+    st.markdown("**Mission Configuration**")
+    st.markdown(
+        f"""
+        <div class="sidebar-status">
+            <div class="sidebar-status-row"><span>RUL Cap</span><strong>{bundle['CAP']} cycles</strong></div>
+            <div class="sidebar-status-row"><span>Maintenance Horizon</span><strong>H = {bundle['H']}</strong></div>
+            <div class="sidebar-status-row"><span>Conformal Quantile</span><strong>q = {bundle['q']:.2f}</strong></div>
+            <div class="sidebar-status-row"><span>Active Sensors</span><strong>{len(bundle['sensors'])}</strong></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 # =====================================================================
 # PAGE 1: ENGINE DIAGNOSTICS & CAEMR
 # =====================================================================
 if page == "🔍 Engine Diagnostics & CAEMR":
-    st.header("🔍 Turbofan Engine Diagnostics & Maintenance Report Generator")
-    st.markdown(
-        "Predict Remaining Useful Life (RUL), compute **90% Conformal Prediction Intervals**, "
-        "determine the **3-Way Safety Decision**, and generate a **Verified Technical Report**."
+    ui_theme.page_header(
+        "MISSION CONTROL / ENGINE DIAGNOSTICS",
+        "Turbofan Engine Diagnostics",
+        "Predict Remaining Useful Life, quantify uncertainty with conformal prediction, apply the "
+        "three-way safety policy, and generate a citation-verified maintenance report.",
+        "DIAGNOSTIC MODE",
     )
 
     _, test_df, test_rul = load_cmapss()
@@ -309,16 +299,19 @@ if page == "🔍 Engine Diagnostics & CAEMR":
 
     with m5:
         st.markdown("**Conformal Gate Decision**")
-        st.markdown(f'<span class="{badge_class}">{decision}</span>', unsafe_allow_html=True)
+        st.markdown(f'<span class="decision-badge {badge_class}">● {decision}</span>', unsafe_allow_html=True)
         st.caption(decision_desc)
 
-    st.info(f"**Detected Telemetry Anomaly Summary:** {symptoms_str}")
+    st.markdown(
+        f'<div class="telemetry-strip"><strong>Telemetry Signals</strong><span>{symptoms_str}</span></div>',
+        unsafe_allow_html=True,
+    )
 
     # Visual Charts Row
     c_left, c_right = st.columns(2)
 
     with c_left:
-        st.subheader("📉 Remaining Useful Life Trajectory & 90% Uncertainty Fan")
+        ui_theme.section_label("Remaining Useful Life & 90% Uncertainty Fan")
         fig_rul = go.Figure()
         fig_rul.add_trace(
             go.Scatter(
@@ -374,18 +367,25 @@ if page == "🔍 Engine Diagnostics & CAEMR":
             margin=dict(l=20, r=20, t=30, b=20),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         )
-        st.plotly_chart(fig_rul, use_container_width=True)
+        st.plotly_chart(ui_theme.style_plotly_figure(fig_rul), use_container_width=True)
 
     with c_right:
-        st.subheader("🌡️ Sensor Telemetry Degradation Trends")
+        ui_theme.section_label("Sensor Telemetry Degradation Trends")
+        available_sensors: list[str] = list(bundle["sensors"])
         default_sensors = ["s3", "s4", "s11", "s9"]
-        chosen_sensors = st.multiselect(
+        sensor_labels: dict[str, str] = {}
+        for sensor in available_sensors:
+            label = SENSOR_NAMES.get(sensor)
+            sensor_labels[label if label is not None else sensor] = sensor
+        default_sensor_labels: list[str] = [
+            label for label, sensor in sensor_labels.items() if sensor in default_sensors
+        ]
+        chosen_sensor_labels: list[str] = st.multiselect(
             "Select Sensors to Plot:",
-            options=bundle["sensors"],
-            default=[s for s in default_sensors if s in bundle["sensors"]],
-            format_func=lambda x: SENSOR_NAMES.get(x, x), # pyright: ignore[reportArgumentType]
-        )  # pyright: ignore[reportCallIssue, reportCallIssue, reportCallIssue, reportCallIssue]
-        # pyright: ignore[reportCallIssue, reportCallIssue]
+            options=list(sensor_labels),
+            default=default_sensor_labels,
+        )
+        chosen_sensors = [sensor_labels[label] for label in chosen_sensor_labels]
         if chosen_sensors:
             # Z-score normalize for multi-sensor overlay comparison or plot raw if single
             plot_df = engine_df[["cycle"] + chosen_sensors].copy()
@@ -415,12 +415,12 @@ if page == "🔍 Engine Diagnostics & CAEMR":
                 margin=dict(l=20, r=20, t=20, b=20),
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
             )
-            st.plotly_chart(fig_sens, use_container_width=True)
+            st.plotly_chart(ui_theme.style_plotly_figure(fig_sens), use_container_width=True)
 
     st.divider()
 
     # CAEMR Report Generation Section
-    st.subheader("📑 CAEMR: Evidence-Grounded Diagnostic Report Generation")
+    ui_theme.section_label("CAEMR Evidence-Grounded Report Generation")
     r_col1, r_col2 = st.columns([1, 3])
     with r_col1:
         gen_mode = st.selectbox(
@@ -457,9 +457,11 @@ if page == "🔍 Engine Diagnostics & CAEMR":
                         telemetry_summary=symptoms_str,
                         mode=gen_mode,
                     )
-                    st.success("Report Generated & Verified Successfully!")
-                    st.markdown("### Generated Engineering Maintenance Report")
-                    st.markdown(res["report"])
+                    st.success("Report generated and citation validation completed.")
+                    st.markdown(
+                        f'<div class="report-card"><h3>Generated Engineering Maintenance Report</h3>{res["report"]}</div>',
+                        unsafe_allow_html=True,
+                    )
 
                     v_col1, v_col2, v_col3 = st.columns(3)
                     val_info = res["validation"]
@@ -480,7 +482,13 @@ if page == "🔍 Engine Diagnostics & CAEMR":
 # PAGE 2: FLEET HEALTH MONITOR (100 ENGINES)
 # =====================================================================
 elif page == "🛩️ Fleet Health Monitor (100 Engines)":
-    st.header("🛩️ Active Fleet Health Overview (NASA C-MAPSS 100 Test Engines)")
+    ui_theme.page_header(
+        "MISSION CONTROL / FLEET HEALTH",
+        "Active Fleet Health Overview",
+        "Triage the NASA C-MAPSS test fleet using conformal uncertainty bounds and a safety-first "
+        "three-way maintenance policy.",
+        "100 ENGINES",
+    )
     fleet_df = compute_fleet_summary()
 
     # pyrefly: ignore[unnecessary-type-conversion]
@@ -497,11 +505,11 @@ elif page == "🛩️ Fleet Health Monitor (100 Engines)":
     k3.metric("🟢 Safe to Fly (CONTINUE)", f"{n_continue} Engines", "Lower 90% Bound > 30")
     k4.metric("🎯 Empirical Conformal Coverage", f"{empirical_cov:.1f}%", "Target: 90.0%")
 
-    st.subheader("Conformal Prediction Intervals vs. True Remaining Useful Life Across All 100 Test Engines")
+    ui_theme.section_label("Fleet-Wide Conformal Intervals vs. Observed RUL")
     sorted_fleet = fleet_df.sort_values("Predicted RUL").reset_index(drop=True)
     sorted_fleet["Rank"] = sorted_fleet.index + 1
 
-    color_map = {"MAINTAIN": "#ef4444", "INSPECT": "#f59e0b", "CONTINUE": "#10b981"}
+    color_map = {"MAINTAIN": "#FB7185", "INSPECT": "#FBBF24", "CONTINUE": "#34D399"}
 
     fig_fleet = go.Figure()
     for dec in ["MAINTAIN", "INSPECT", "CONTINUE"]:
@@ -535,16 +543,16 @@ elif page == "🛩️ Fleet Health Monitor (100 Engines)":
             marker=dict(color="#1e293b", size=5, symbol="x"),
         )
     )
-    fig_fleet.add_hline(y=30, line_dash="dash", line_color="#ef4444", annotation_text="Maintenance Horizon (H=30)")
+    fig_fleet.add_hline(y=30, line_dash="dash", line_color="#FB7185", annotation_text="Maintenance Horizon (H=30)")
     fig_fleet.update_layout(
         xaxis_title="Fleet Engines Sorted by Predicted RUL",
         yaxis_title="Remaining Useful Life (Cycles)",
         height=460,
         margin=dict(l=20, r=20, t=30, b=20),
     )
-    st.plotly_chart(fig_fleet, use_container_width=True)
+    st.plotly_chart(ui_theme.style_plotly_figure(fig_fleet), use_container_width=True)
 
-    st.subheader("Filterable Fleet Triage Table")
+    ui_theme.section_label("Filterable Fleet Triage Table")
     filter_dec = st.multiselect(
         "Filter by Maintenance Decision:",
         options=["MAINTAIN", "INSPECT", "CONTINUE"],
@@ -561,7 +569,13 @@ elif page == "🛩️ Fleet Health Monitor (100 Engines)":
 # PAGE 3: RESEARCH EXPERIMENTS (RQ1 - RQ4)
 # =====================================================================
 elif page == "📊 Research Experiments (RQ1–RQ4)":
-    st.header("📊 Experimental Benchmarks & Research Questions (RQ1 – RQ4)")
+    ui_theme.page_header(
+        "RESEARCH OPERATIONS / EXPERIMENTS",
+        "Experimental Benchmarks",
+        "Explore the regression, conformal uncertainty, RAG grounding, and CAEMR safety-gate evidence "
+        "behind every published project result.",
+        "RQ1 — RQ4",
+    )
 
     tab1, tab2, tab3 = st.tabs(
         [
@@ -611,7 +625,7 @@ elif page == "📊 Research Experiments (RQ1–RQ4)":
                     markers=True,
                     title="Effect of Piecewise-Linear RUL Cap on Engine-Grouped Validation RMSE",
                 )
-                st.plotly_chart(fig_cap, use_container_width=True)
+                st.plotly_chart(ui_theme.style_plotly_figure(fig_cap), use_container_width=True)
 
     with tab2:
         st.subheader("RQ2: Locally Adaptive Conformal Coverage & 3-Way Decision Policy")
@@ -646,7 +660,7 @@ elif page == "📊 Research Experiments (RQ1–RQ4)":
                 barmode="group",
                 title="Comparison of Maintenance Decision Policies (H = 30 cycles)",
             )
-            st.plotly_chart(fig_pol, use_container_width=True)
+            st.plotly_chart(ui_theme.style_plotly_figure(fig_pol), use_container_width=True)
 
     with tab3:
         st.subheader("RQ3 & RQ4: Grounding & Safety Gate Ablation Study")
@@ -679,10 +693,12 @@ elif page == "📊 Research Experiments (RQ1–RQ4)":
 # PAGE 4: TECHNICAL MANUAL SEARCH (RAG)
 # =====================================================================
 elif page == "📚 Technical Manual Search (RAG)":
-    st.header("📚 Aviation Technical Manual & NASA Corpus Explorer")
-    st.markdown(
-        "Search the FAA AC 43.13-1B manual, NASA research papers, C-MAPSS documentation, and "
-        "turbofan procedures using **hybrid dense + BM25 retrieval**, reciprocal rank fusion, and MMR re-ranking."
+    ui_theme.page_header(
+        "KNOWLEDGE BASE / EVIDENCE RETRIEVAL",
+        "Technical Manual & NASA Corpus Explorer",
+        "Search FAA, NASA, C-MAPSS, and turbofan technical evidence through hybrid dense + BM25 "
+        "retrieval with reciprocal-rank fusion, MMR diversity, and evidence-gate visibility.",
+        "1,183 CHUNKS",
     )
 
     query_str = st.text_input(
@@ -695,10 +711,25 @@ elif page == "📚 Technical Manual Search (RAG)":
         try:
             hits = retriever.retrieve(query_str, top_k=top_k)
             for h in hits:
-                gate_status = "🟢 Passes Evidence Gate (≥ 0.55)" if h["score"] >= caemr.EVIDENCE_THRESHOLD else "🔴 Below Evidence Gate (< 0.55)"
-                with st.container(border=True):
-                    st.markdown(f"#### `[{h['id']}]` {h['source']} (Page {h['page']}) — Similarity: `{h['score']:.3f}` | {gate_status}")
-                    st.write(h["text"])
+                passes_gate = h["score"] >= caemr.EVIDENCE_THRESHOLD
+                gate_status = (
+                    '<span class="gate-pill gate-pass">● EVIDENCE VERIFIED</span>'
+                    if passes_gate
+                    else '<span class="gate-pill gate-low">● LOW CONFIDENCE</span>'
+                )
+                st.markdown(
+                    f"""
+                    <div class="evidence-card">
+                        <div class="evidence-head">
+                            <span>[{h['id']}] · {h['source']} · Page {h['page']}</span>
+                            {gate_status}
+                        </div>
+                        <div class="evidence-source">SIMILARITY {h['score']:.3f} · {h.get('doc_type', 'technical document').replace('_', ' ').upper()}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+                st.write(h["text"])
         except Exception as e:
             st.error(f"Error querying embeddings via local Ollama (`nomic-embed-text`): {e}")
 
