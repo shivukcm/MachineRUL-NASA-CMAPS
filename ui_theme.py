@@ -479,7 +479,7 @@ hr {
     text-transform: uppercase;
 }
 
-.report-card {
+.st-key-report-card {
     padding: 1.15rem 1.25rem;
     border: 1px solid var(--mr-border);
     border-left: 3px solid var(--mr-cyan);
@@ -488,12 +488,12 @@ hr {
     box-shadow: var(--mr-shadow);
 }
 
-.report-card h3 {
+.st-key-report-card h3 {
     color: var(--mr-text);
     margin-top: 0;
 }
 
-.report-card p, .report-card li {
+.st-key-report-card p, .st-key-report-card li {
     color: #C8D8E5;
     line-height: 1.65;
 }

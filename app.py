@@ -458,10 +458,9 @@ if page == "🔍 Engine Diagnostics & CAEMR":
                         mode=gen_mode,
                     )
                     st.success("Report generated and citation validation completed.")
-                    st.markdown(
-                        f'<div class="report-card"><h3>Generated Engineering Maintenance Report</h3>{res["report"]}</div>',
-                        unsafe_allow_html=True,
-                    )
+                    with st.container(border=True, key="report-card"):
+                        st.subheader("Generated Engineering Maintenance Report")
+                        st.markdown(res["report"])
 
                     v_col1, v_col2, v_col3 = st.columns(3)
                     val_info = res["validation"]
